@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>ميكانيكي بلس | Mechanic Plus</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.png" type="image/png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #273549;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #070b14 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .app { max-width: 800px; margin: 0 auto; }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    header img {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: var(--card-2);
+    }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header p { margin: 3px 0 0; color: var(--muted); font-size: 0.88rem; }
+    .panel, .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .result-card { display: none; }
+    .result-card.show { display: block; }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 1fr; }
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 84px; resize: vertical; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    button.primary {
+      flex: 1;
+      min-width: 180px;
+      background: var(--accent);
+      color: #06121e;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+    .box {
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .box h3 { margin: 0 0 6px; font-size: 1rem; color: var(--accent); }
+    .box p, .box ol { margin: 0; line-height: 1.65; font-size: 0.94rem; }
+    .box ol { padding-right: 20px; }
+    .ext-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .ext-links a {
+      text-decoration: none;
+      background: #172554;
+      color: #e0f2fe;
+      border: 1px solid #2563eb;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .ext-links a.yt {
+      background: #450a0a;
+      color: #fee2e2;
+      border-color: #dc2626;
+    }
+    .note { color: var(--muted); font-size: 0.82rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <img src="icon.png" alt="شعار ميكانيكي بلس" onerror="this.style.display='none'" />
+      <div>
+        <h1>ميكانيكي بلس — Mechanic Plus</h1>
+        <p>تشخيص أعطال السيارات ذاتياً وتحديد مكان القطعة والوصول لمنافذ قطع الغيار</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="row">
+        <div>
+          <label for="carModel">نوع وموديل السيارة</label>
+          <input id="carModel" type="text" placeholder="مثال: هيونداي إلنترا 2018" />
+        </div>
+        <div>
+          <label for="faultType">نوع العطل الأساسي</label>
+          <select id="faultType">
+            <option value="حرارة المحرك">ارتفاع حرارة المحرك</option>
+            <option value="البطارية والمارش">ضعف البطارية أو عدم دوران المارش</option>
+            <option value="الفرامل">صوت أو ضعف في الفرامل</option>
+            <option value="التكييف">ضعف تبريد التكييف</option>
+            <option value="لمبة Check Engine">إضاءة لمبة Check Engine</option>
+            <option value="تقطيع ورجة المحرك">تقطيع أو رجة في المحرك</option>
+            <option value="أصوات العفشة">طقطقة أو خبط في العفشة</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="faultDesc">وصف العطل أو الأعراض</label>
+      <textarea id="faultDesc" placeholder="اكتب متى يظهر العطل وما الذي تلاحظه..."></textarea>
+
+      <div class="actions">
+        <button type="button" class="primary" id="diagnoseBtn">تشخيص العطل</button>
+        <button type="button" class="secondary" id="clearBtn">مسح</button>
+      </div>
+    </section>
+
+    <section class="result-card" id="resultCard" aria-live="polite">
+      <div class="box">
+        <h3>السبب المحتمل والقطعة</h3>
+        <p id="causeOut"></p>
+      </div>
+      <div class="box">
+        <h3>مكان القطعة</h3>
+        <p id="locationOut"></p>
+      </div>
+      <div class="box">
+        <h3>خطوات الفحص والإصلاح الذاتي</h3>
+        <ol id="stepsOut"></ol>
+      </div>
+      <div class="ext-links">
+        <a id="mapsBtn" href="#" target="_blank" rel="noopener noreferrer">أقرب منافذ بيع القطعة على الخرائط</a>
+        <a id="ytBtn" class="yt" href="#" target="_blank" rel="noopener noreferrer">شرح الإصلاح على يوتيوب</a>
+      </div>
+      <p class="note" id="statusOut"></p>
+    </section>
+  </div>
+
+  <script>
+    const carModel = document.getElementById("carModel");
+    const faultType = document.getElementById("faultType");
+    const faultDesc = document.getElementById("faultDesc");
+    const diagnoseBtn = document.getElementById("diagnoseBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const resultCard = document.getElementById("resultCard");
+    const causeOut = document.getElementById("causeOut");
+    const locationOut = document.getElementById("locationOut");
+    const stepsOut = document.getElementById("stepsOut");
+    const mapsBtn = document.getElementById("mapsBtn");
+    const ytBtn = document.getElementById("ytBtn");
+    const statusOut = document.getElementById("statusOut");
+
+    function showResult(data, car, partQuery, noteText) {
+      causeOut.textContent = (car ? `[${car}] ` : "") + data.cause;
+      locationOut.textContent = data.location;
+      stepsOut.innerHTML = "";
+      (data.steps || []).forEach((s) => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        stepsOut.appendChild(li);
+      });
+
+      const qPart = encodeURIComponent(`قطع غيار ${partQuery} ${car}`.trim());
+      const qYt = encodeURIComponent(`اصلاح ${data.part || partQuery} ${car} DIY`.trim());
+      mapsBtn.href = `https://www.google.com/maps/search/?api=1&query=${qPart}`;
+      ytBtn.href = `https://www.youtube.com/results?search_query=${qYt}`;
+      statusOut.textContent = noteText;
+      resultCard.classList.add("show");
+    }
+
+    diagnoseBtn.addEventListener("click", () => {
+      const car = carModel.value.trim();
+      const type = faultType.value;
+      const desc = faultDesc.value.trim() || type;
+
+      const fallback = {
+        part: type,
+        cause: `احتمال وجود خلل مرتبط بـ (${type}) بناءً على الوصف: "${desc}". يلزم فحص الأجزاء المرتبطة بالنظام وتحديد القطعة المتآكلة بدقة.`,
+        location: "افحص الجزء الظاهر في حوض المحرك أو أسفل السيارة أو حول العجلة حسب طبيعة العطل المحدد.",
+        steps: [
+          "أوقف السيارة في مكان مستوٍ وآمن وأطفئ المحرك واترك الأجزاء الساخنة لتبرد.",
+          "افحص التوصيلات والأسلاك والخراطيم والسوائل الظاهرة المرتبطة بالعطل.",
+          "اختبر عمل الجزء خطوة بخطوة قبل شراء أي قطعة غيار.",
+          "استعن بأزرار الخرائط ويوتيوب أسفل النتيجة للوصول لمنفذ بيع القطعة أو مشاهدة خطوات الفك والتركيب."
+        ]
+      };
+
+      showResult(fallback, car, type, "النسخة الأساسية جاهزة — الخطوة التالية هي ربط Gemini API.");
+    });
+
+    clearBtn.addEventListener("click", () => {
+      carModel.value = "";
+      faultDesc.value = "";
+      resultCard.classList.remove("show");
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
